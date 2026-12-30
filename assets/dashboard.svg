@@ -1,0 +1,227 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="468" viewBox="0 0 1000 468" role="img" aria-label="Nguyễn Kiều Anh Quân — Data Engineer in training, Ho Chi Minh City. Pipeline DAG, skill growth chart, and streaming pipeline logs.">
+  <defs>
+    <linearGradient id="sqlArea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5794f2" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#5794f2" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="pyArea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#73bf69" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#73bf69" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="fadeMaskGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#000"/>
+      <stop offset="0.08" stop-color="#fff"/>
+      <stop offset="0.90" stop-color="#fff"/>
+      <stop offset="1" stop-color="#000"/>
+    </linearGradient>
+    <mask id="logFade">
+      <rect x="622" y="190" width="360" height="254" fill="url(#fadeMaskGrad)"/>
+    </mask>
+    <clipPath id="logClip">
+      <rect x="622" y="190" width="360" height="254"/>
+    </clipPath>
+    <clipPath id="chartReveal">
+      <rect x="50" y="290" width="0" height="150">
+        <animate attributeName="width" from="0" to="542" dur="1.8s" begin="0.2s" fill="freeze"/>
+      </rect>
+    </clipPath>
+    <style>
+      text { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Ubuntu, Arial, sans-serif; }
+      .mono, .mono text { font-family: 'Fira Code', 'JetBrains Mono', Consolas, monospace; }
+      .panel { fill: #181b1f; stroke: #2c3235; stroke-width: 1; }
+      .node { fill: #111217; stroke: #2c3235; stroke-width: 1; }
+      .ptitle { fill: #d8d9da; font-size: 13px; font-weight: 600; }
+      .lbl { fill: #8e8e9e; font-size: 10.5px; letter-spacing: 1.2px; font-weight: 600; }
+      .sub { fill: #8e8e9e; font-size: 12px; }
+      .grid { stroke: #24292e; stroke-width: 1; }
+      .axis { fill: #6e7681; font-size: 10.5px; }
+      .line { fill: none; stroke-width: 2.3; stroke-linejoin: round; stroke-linecap: round; }
+      .live { animation: live 1.6s ease-in-out infinite; }
+      @keyframes live { 50% { opacity: .28; } }
+      .in { opacity: 0; animation: fadeIn .5s ease-out forwards; }
+      @keyframes fadeIn { to { opacity: 1; } }
+      .i { fill: #5794f2; } .w { fill: #fade2a; } .ok { fill: #73bf69; } .t { fill: #6e7681; } .m { fill: #ccccdc; }
+    </style>
+
+    <g id="logs" class="mono" font-size="12" xml:space="preserve" style="white-space:pre">
+      <text x="636" y="210"><tspan class="t">09:00 </tspan><tspan class="i">INFO </tspan><tspan class="m">ingest    orders.parquet   </tspan><tspan class="ok">✔</tspan></text>
+      <text x="636" y="230"><tspan class="t">09:01 </tspan><tspan class="i">INFO </tspan><tspan class="m">contract  schema v2 ok     </tspan><tspan class="ok">✔</tspan></text>
+      <text x="636" y="250"><tspan class="t">09:02 </tspan><tspan class="i">INFO </tspan><tspan class="m">duckdb    silver tables    </tspan><tspan class="ok">✔</tspan></text>
+      <text x="636" y="270"><tspan class="t">09:03 </tspan><tspan class="w">WARN </tspan><tspan class="m">nulls in  customer_zip     </tspan><tspan class="w">!</tspan></text>
+      <text x="636" y="290"><tspan class="t">09:04 </tspan><tspan class="i">INFO </tspan><tspan class="m">dedupe    99,441 rows      </tspan><tspan class="ok">✔</tspan></text>
+      <text x="636" y="310"><tspan class="t">09:05 </tspan><tspan class="i">INFO </tspan><tspan class="m">dbt run   14 star models   </tspan><tspan class="ok">✔</tspan></text>
+      <text x="636" y="330"><tspan class="t">09:06 </tspan><tspan class="i">INFO </tspan><tspan class="m">dbt test  14/14 passed     </tspan><tspan class="ok">✔</tspan></text>
+      <text x="636" y="350"><tspan class="t">09:07 </tspan><tspan class="i">INFO </tspan><tspan class="m">kafka     lag 0ms          </tspan><tspan class="ok">✔</tspan></text>
+      <text x="636" y="370"><tspan class="t">09:08 </tspan><tspan class="i">INFO </tspan><tspan class="m">airflow   dag_daily ok     </tspan><tspan class="ok">✔</tspan></text>
+      <text x="636" y="390"><tspan class="t">09:09 </tspan><tspan class="i">INFO </tspan><tspan class="m">spark     partitioning…    </tspan><tspan class="w">…</tspan></text>
+      <text x="636" y="410"><tspan class="t">09:10 </tspan><tspan class="i">INFO </tspan><tspan class="m">git push  origin main      </tspan><tspan class="ok">✔</tspan></text>
+      <text x="636" y="430"><tspan class="t">09:11 </tspan><tspan class="i">INFO </tspan><tspan class="m">coffee    ca_phe_sua_da    </tspan><tspan class="w">☕</tspan></text>
+    </g>
+  </defs>
+
+  <!-- Grafana Canvas -->
+  <rect x="0.5" y="0.5" width="999" height="467" rx="12" fill="#111217" stroke="#262b31"/>
+
+  <!-- Top Grafana Navbar -->
+  <g transform="translate(16, 0)">
+    <rect x="0" y="14" width="18" height="18" rx="3" fill="none" stroke="#ff9830" stroke-width="2"/>
+    <rect x="4" y="22" width="3" height="6" fill="#ff9830"/>
+    <rect x="9" y="19" width="3" height="9" fill="#ff9830"/>
+    <text x="28" y="29" fill="#8e8e9e" font-size="13.5"><tspan fill="#e6edf3" font-weight="700" font-size="16.5">Nguyễn Kiều Anh Quân</tspan>   /   overview</text>
+  </g>
+  <g transform="translate(984, 0)">
+    <circle cx="-230" cy="24" r="4.5" fill="#73bf69" class="live"/>
+    <text x="-192" y="28" text-anchor="end" fill="#73bf69" font-size="11.5" font-weight="600" class="mono">LIVE</text>
+    <rect x="-178" y="11" width="118" height="25" rx="4" fill="#181b1f" stroke="#2c3235"/>
+    <text x="-119" y="28" text-anchor="middle" fill="#ccccdc" font-size="11.5">⏱ Last 24 hours</text>
+    <rect x="-54" y="11" width="54" height="25" rx="4" fill="#181b1f" stroke="#2c3235"/>
+    <text x="-27" y="28" text-anchor="middle" fill="#8e8e9e" font-size="11" class="mono">UTC+7</text>
+  </g>
+  <line x1="16" y1="45" x2="984" y2="45" stroke="#20242a"/>
+
+  <!-- Top Row: 4 Stat Panels -->
+  <g class="in">
+    <rect x="16" y="56" width="233" height="88" rx="4" class="panel"/>
+    <text x="32" y="78" class="lbl">ROLE</text>
+    <text x="32" y="110" fill="#5794f2" font-size="22.5" font-weight="700">Data Engineer</text>
+    <text x="32" y="130" class="sub">in training · systems builder</text>
+  </g>
+
+  <g class="in" style="animation-delay:.08s">
+    <rect x="261" y="56" width="233" height="88" rx="4" class="panel"/>
+    <text x="277" y="78" class="lbl">LOCATION</text>
+    <text x="277" y="110" fill="#e6edf3" font-size="22.5" font-weight="700">Hồ Chí Minh</text>
+    <text x="277" y="130" class="sub">Vietnam · 10.82°N, 106.63°E</text>
+  </g>
+
+  <g class="in" style="animation-delay:.16s">
+    <rect x="506" y="56" width="233" height="88" rx="4" class="panel"/>
+    <text x="522" y="78" class="lbl">STATUS</text>
+    <circle cx="530" cy="102" r="6" fill="#73bf69" class="live"/>
+    <text x="544" y="110" fill="#73bf69" font-size="22.5" font-weight="700">Building</text>
+    <text x="522" y="130" class="sub">Lakehouse · Spark · Airflow</text>
+  </g>
+
+  <g class="in" style="animation-delay:.24s">
+    <rect x="751" y="56" width="233" height="88" rx="4" class="panel"/>
+    <text x="767" y="78" class="lbl">OPEN TO</text>
+    <text x="767" y="110" fill="#ff9830" font-size="22.5" font-weight="700">Collab ✦</text>
+    <text x="767" y="130" class="sub">internships · data &amp; AI projects</text>
+  </g>
+
+  <!-- Middle-Left Panel: Clean Horizontal Pipeline DAG -->
+  <g class="in" style="animation-delay:.32s">
+    <rect x="16" y="156" width="592" height="94" rx="4" class="panel"/>
+    <text x="32" y="177" class="ptitle">Active pipeline DAG</text>
+    <text x="592" y="177" text-anchor="end" fill="#73bf69" font-size="11" class="mono">4/4 stages healthy</text>
+
+    <!-- Connectors -->
+    <line x1="150" y1="213" x2="178" y2="213" stroke="#3a4149" stroke-width="1.5"/>
+    <polygon points="178,213 172,209.5 172,216.5" fill="#5794f2"/>
+    <line x1="300" y1="213" x2="328" y2="213" stroke="#3a4149" stroke-width="1.5"/>
+    <polygon points="328,213 322,209.5 322,216.5" fill="#fade2a"/>
+    <line x1="448" y1="213" x2="476" y2="213" stroke="#3a4149" stroke-width="1.5"/>
+    <polygon points="476,213 470,209.5 470,216.5" fill="#73bf69"/>
+
+    <!-- Subtle flowing pulse dot across DAG -->
+    <circle cy="213" r="3" fill="#73bf69">
+      <animate attributeName="cx" values="148;180;298;330;446;478" dur="4.2s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;1;1;1;1;0" dur="4.2s" repeatCount="indefinite"/>
+    </circle>
+
+    <!-- Stage 1 -->
+    <rect x="32" y="191" width="118" height="44" rx="4" class="node"/>
+    <rect x="32" y="191" width="3" height="44" rx="1.5" fill="#5794f2"/>
+    <text x="44" y="210" fill="#e6edf3" font-size="12" font-weight="600" class="mono">ingest</text>
+    <text x="44" y="226" fill="#8e8e9e" font-size="10.5">API · contracts</text>
+
+    <!-- Stage 2 -->
+    <rect x="180" y="191" width="120" height="44" rx="4" class="node"/>
+    <rect x="180" y="191" width="3" height="44" rx="1.5" fill="#fade2a"/>
+    <text x="192" y="210" fill="#e6edf3" font-size="12" font-weight="600" class="mono">lakehouse</text>
+    <text x="192" y="226" fill="#8e8e9e" font-size="10.5">DuckDB · Parquet</text>
+
+    <!-- Stage 3 -->
+    <rect x="330" y="191" width="118" height="44" rx="4" class="node"/>
+    <rect x="330" y="191" width="3" height="44" rx="1.5" fill="#ff9830"/>
+    <text x="342" y="210" fill="#e6edf3" font-size="12" font-weight="600" class="mono">dbt star</text>
+    <text x="342" y="226" fill="#8e8e9e" font-size="10.5">14 models · SQL</text>
+
+    <!-- Stage 4 -->
+    <rect x="478" y="191" width="114" height="44" rx="4" class="node"/>
+    <rect x="478" y="191" width="3" height="44" rx="1.5" fill="#73bf69"/>
+    <text x="490" y="210" fill="#e6edf3" font-size="12" font-weight="600" class="mono">orchestrate</text>
+    <text x="490" y="226" fill="#73bf69" font-size="10.5">Airflow · Kafka</text>
+  </g>
+
+  <!-- Bottom-Left Panel: Skill Growth Time-Series (Grafana Spline + Crosshair) -->
+  <g class="in" style="animation-delay:.4s">
+    <rect x="16" y="262" width="592" height="190" rx="4" class="panel"/>
+    <text x="32" y="284" class="ptitle">Skill growth</text>
+
+    <!-- Legend -->
+    <g font-size="11.5">
+      <rect x="378" y="276" width="12" height="3" rx="1.5" fill="#5794f2"/><text x="395" y="283" class="sub">SQL</text>
+      <rect x="434" y="276" width="12" height="3" rx="1.5" fill="#73bf69"/><text x="451" y="283" class="sub">Python</text>
+      <rect x="508" y="276" width="12" height="3" rx="1.5" fill="#ff9830"/><text x="525" y="283" class="sub">Spark</text>
+    </g>
+
+    <!-- Grid -->
+    <g class="grid">
+      <line x1="50" y1="304" x2="590" y2="304"/>
+      <line x1="50" y1="342" x2="590" y2="342"/>
+      <line x1="50" y1="380" x2="590" y2="380"/>
+      <line x1="50" y1="418" x2="590" y2="418"/>
+    </g>
+    <line x1="536" y1="304" x2="536" y2="418" stroke="#363c44" stroke-dasharray="3 3"/>
+
+    <!-- Axes -->
+    <g class="axis" text-anchor="end">
+      <text x="42" y="308">100</text>
+      <text x="42" y="364">50</text>
+      <text x="42" y="422">0</text>
+    </g>
+    <g class="axis" text-anchor="middle">
+      <text x="56" y="438">2024</text>
+      <text x="230" y="438">2025</text>
+      <text x="410" y="438">2026</text>
+      <text x="580" y="438">now</text>
+    </g>
+
+    <!-- Smooth Spline Series -->
+    <g clip-path="url(#chartReveal)">
+      <path d="M50,410 C140,398 220,362 320,344 C420,326 500,318 588,314 L588,418 L50,418 Z" fill="url(#sqlArea)"/>
+      <path d="M50,414 C150,408 240,382 340,358 C430,336 510,328 588,324 L588,418 L50,418 Z" fill="url(#pyArea)"/>
+      <path class="line" stroke="#5794f2" d="M50,410 C140,398 220,362 320,344 C420,326 500,318 588,314"/>
+      <path class="line" stroke="#73bf69" d="M50,414 C150,408 240,382 340,358 C430,336 510,328 588,324"/>
+      <path class="line" stroke="#ff9830" d="M50,417 C180,417 290,412 390,396 C470,383 530,372 588,366"/>
+    </g>
+
+    <!-- Live Endpoint Dots -->
+    <circle cx="588" cy="314" r="3.5" fill="#5794f2"/>
+    <circle cx="588" cy="324" r="3.5" fill="#73bf69"/>
+    <circle cx="588" cy="366" r="3.5" fill="#ff9830" class="live"/>
+
+    <!-- Subtle Grafana Crosshair Tooltip -->
+    <rect x="420" y="346" width="106" height="54" rx="4" fill="#111217" fill-opacity="0.92" stroke="#2c3235"/>
+    <text x="430" y="362" class="mono" fill="#5794f2" font-size="10">● SQL     75%</text>
+    <text x="430" y="377" class="mono" fill="#73bf69" font-size="10">● Python  70%</text>
+    <text x="430" y="392" class="mono" fill="#ff9830" font-size="10">● Spark   42%</text>
+  </g>
+
+  <!-- Right Panel: Streaming Pipeline Logs -->
+  <g class="in" style="animation-delay:.48s">
+    <rect x="620" y="156" width="364" height="296" rx="4" class="panel"/>
+    <text x="636" y="177" class="ptitle">Pipeline logs</text>
+    <text x="968" y="177" text-anchor="end" fill="#73bf69" font-size="11" class="mono live">● streaming</text>
+    <line x1="620" y1="188" x2="984" y2="188" stroke="#24292e"/>
+
+    <g clip-path="url(#logClip)" mask="url(#logFade)">
+      <g>
+        <use href="#logs"/>
+        <use href="#logs" y="240"/>
+        <animateTransform attributeName="transform" type="translate" values="0 0;0 -240" dur="20s" repeatCount="indefinite"/>
+      </g>
+    </g>
+  </g>
+</svg>

@@ -15,21 +15,21 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Generate cyber-neon contribution snake SVG
+      - name: Generate snake SVG
         uses: Platane/snk/svg-only@v3
         with:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
-            dist/github-contribution-grid-snake.svg?color_snake=#0284c7&color_dots=#e2e8f0,#bae6fd,#38bdf8,#0284c7,#7c3aed
-            dist/github-contribution-grid-snake-dark.svg?palette=github-dark&color_snake=#f59e0b&color_dots=#0b1326,#0e3a53,#0284c7,#22d3ee,#a855f7
+            dist/github-contribution-grid-snake.svg?color_snake=#ff9830&color_dots=#ebedf0,#c6dbef,#6baed6,#3274d9,#1f60c4
+            dist/github-contribution-grid-snake-dark.svg?palette=github-dark&color_snake=#ff9830&color_dots=#181b1f,#1e3352,#2d5b99,#5794f2,#73bf69
 
-      - name: Generate Bento project cards and live telemetry HUD
+      - name: Generate stats and project cards
         run: python .github/scripts/profile_cards.py dist
         env:
           GH_USER: ${{ github.repository_owner }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Push generated SVGs to output branch
+      - name: Push to output branch
         uses: crazy-max/ghaction-github-pages@v5
         with:
           target_branch: output
