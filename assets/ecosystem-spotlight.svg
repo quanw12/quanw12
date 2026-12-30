@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="276" viewBox="0 0 1080 276" role="img" aria-label="Three Interconnected Engineering Ecosystems: Data Lakehouse, Agentic and Media Studio, Local-First and Industrial Systems">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#060a17"/>
+      <stop offset="100%" stop-color="#080d1d"/>
+    </linearGradient>
+    <linearGradient id="frame" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.4"/>
+      <stop offset="50%" stop-color="#a855f7" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0.4"/>
+    </linearGradient>
+    <linearGradient id="scanCyan" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#67e8f9" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#22d3ee" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="scanViolet" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#a855f7" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#e879f9" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#a855f7" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="scanEmerald" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#6ee7b7" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="clipCol1"><rect x="44" y="216" width="296" height="22" rx="6"/></clipPath>
+    <clipPath id="clipCol2"><rect x="392" y="216" width="296" height="22" rx="6"/></clipPath>
+    <clipPath id="clipCol3"><rect x="740" y="216" width="296" height="22" rx="6"/></clipPath>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif; }
+      .mono { font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', Consolas, monospace; }
+    </style>
+  </defs>
+
+  <rect x="1" y="1" width="1078" height="274" rx="20" fill="url(#bg)" stroke="url(#frame)" stroke-width="1.3"/>
+
+  <!-- Section Header -->
+  <text x="32" y="34" class="mono" fill="#38bdf8" font-size="11.5" font-weight="700" letter-spacing="1.4">01 // ARCHITECTURAL TOPOLOGY</text>
+  <text x="272" y="34" class="sans" fill="#64748b" font-size="12.5">— How my 19 repositories connect across three production domains</text>
+  <text x="1048" y="34" text-anchor="end" class="mono" fill="#475569" font-size="11">FLATCASE STANDARD · CI GATED</text>
+  <line x1="28" y1="48" x2="1052" y2="48" stroke="#1e293b" stroke-width="1"/>
+
+  <!-- ==================== PILLAR 1: DATA ENGINEERING ==================== -->
+  <rect x="28" y="64" width="328" height="192" rx="14" fill="#0a1224" stroke="#164e63" stroke-width="1.2"/>
+  <line x1="46" y1="64" x2="176" y2="64" stroke="#22d3ee" stroke-width="2.5"/>
+  <circle cx="48" cy="88" r="5" fill="#22d3ee"/>
+  <text x="62" y="92" class="mono" fill="#67e8f9" font-size="11.5" font-weight="700" letter-spacing="0.8">DATA &amp; LAKEHOUSE</text>
+  <rect x="274" y="76" width="66" height="20" rx="10" fill="#083344"/>
+  <text x="307" y="90" text-anchor="middle" class="mono" fill="#67e8f9" font-size="10" font-weight="600">2 REPOS</text>
+
+  <text x="44" y="120" class="sans" fill="#f1f5f9" font-size="15" font-weight="700">Batch, Streaming &amp; Contracts</text>
+  <text x="44" y="143" class="sans" fill="#94a3b8" font-size="12.5">• <tspan class="mono" fill="#e2e8f0" font-size="12">olistdatalab</tspan> — DuckDB, Parquet, dbt,</text>
+  <text x="56" y="161" class="sans" fill="#94a3b8" font-size="12">Airflow, Kafka &amp; 32-week DE vault</text>
+  <text x="44" y="183" class="sans" fill="#94a3b8" font-size="12.5">• <tspan class="mono" fill="#e2e8f0" font-size="12">datastackpulse</tspan> — MinIO + Postgres</text>
+  <text x="56" y="201" class="sans" fill="#94a3b8" font-size="12">daily OSS telemetry &amp; anomaly marts</text>
+
+  <rect x="44" y="216" width="296" height="24" rx="6" fill="#060b16" stroke="#1e293b"/>
+  <g clip-path="url(#clipCol1)">
+    <rect x="-120" y="216" width="120" height="24" fill="url(#scanCyan)" fill-opacity="0.22">
+      <animate attributeName="x" from="-120" to="360" dur="3.6s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+  <text x="192" y="232" text-anchor="middle" class="mono" fill="#67e8f9" font-size="10" font-weight="600">API / CSV → MINIO → DUCKDB → DBT MARTS</text>
+
+  <!-- ==================== PILLAR 2: AI AGENTS & MEDIA HUB ==================== -->
+  <rect x="376" y="64" width="328" height="192" rx="14" fill="#0d0f24" stroke="#4c1d95" stroke-width="1.2"/>
+  <line x1="394" y1="64" x2="524" y2="64" stroke="#a855f7" stroke-width="2.5"/>
+  <circle cx="396" cy="88" r="5" fill="#c084fc"/>
+  <text x="410" y="92" class="mono" fill="#d8b4fe" font-size="11.5" font-weight="700" letter-spacing="0.8">AGENTS &amp; MEDIA STUDIO</text>
+  <rect x="622" y="76" width="66" height="20" rx="10" fill="#2e1065"/>
+  <text x="655" y="90" text-anchor="middle" class="mono" fill="#e9d5ff" font-size="10" font-weight="600">7 REPOS</text>
+
+  <text x="392" y="120" class="sans" fill="#f1f5f9" font-size="15" font-weight="700">Multi-Agent &amp; 1-Click Content Hub</text>
+  <text x="392" y="143" class="sans" fill="#94a3b8" font-size="12.5">• <tspan class="mono" fill="#e2e8f0" font-size="12">agentsense</tspan> — Parallel CLI agent cockpit</text>
+  <text x="404" y="161" class="sans" fill="#94a3b8" font-size="12">with Git worktrees &amp; mobile remote</text>
+  <text x="392" y="183" class="sans" fill="#94a3b8" font-size="12.5">• <tspan class="mono" fill="#e2e8f0" font-size="12">contentfactory</tspan> — Unifies <tspan class="mono" fill="#c084fc" font-size="11.5">reviewweaver</tspan>,</text>
+  <text x="404" y="201" class="mono" fill="#94a3b8" font-size="11">videoframeweaver · storytools · shortskit · cleanr</text>
+
+  <rect x="392" y="216" width="296" height="24" rx="6" fill="#060b16" stroke="#1e293b"/>
+  <g clip-path="url(#clipCol2)">
+    <rect x="-120" y="216" width="120" height="24" fill="url(#scanViolet)" fill-opacity="0.22">
+      <animate attributeName="x" from="-120" to="708" dur="4.0s" begin="0.8s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+  <text x="540" y="232" text-anchor="middle" class="mono" fill="#d8b4fe" font-size="10" font-weight="600">LLM SCRIPT → VEO / 2.5D / TTS → CLEANR</text>
+
+  <!-- ==================== PILLAR 3: LOCAL-FIRST & INDUSTRIAL ==================== -->
+  <rect x="724" y="64" width="328" height="192" rx="14" fill="#09161b" stroke="#065f46" stroke-width="1.2"/>
+  <line x1="742" y1="64" x2="872" y2="64" stroke="#10b981" stroke-width="2.5"/>
+  <circle cx="744" cy="88" r="5" fill="#34d399"/>
+  <text x="758" y="92" class="mono" fill="#6ee7b7" font-size="11.5" font-weight="700" letter-spacing="0.8">PRODUCTS &amp; CAD AUTOMATION</text>
+  <rect x="970" y="76" width="66" height="20" rx="10" fill="#064e3b"/>
+  <text x="1003" y="90" text-anchor="middle" class="mono" fill="#a7f3d0" font-size="10" font-weight="600">9 REPOS</text>
+
+  <text x="740" y="120" class="sans" fill="#f1f5f9" font-size="15" font-weight="700">Offline-First Web &amp; Shop-Floor Tools</text>
+  <text x="740" y="143" class="sans" fill="#94a3b8" font-size="12.5">• <tspan class="mono" fill="#e2e8f0" font-size="12">ember</tspan> &amp; <tspan class="mono" fill="#e2e8f0" font-size="12">fitcv</tspan> — Zero-account GPS fitness</text>
+  <text x="752" y="161" class="sans" fill="#94a3b8" font-size="12">PWA &amp; AI evidence-grounded hiring suite</text>
+  <text x="740" y="183" class="sans" fill="#94a3b8" font-size="12.5">• <tspan class="mono" fill="#e2e8f0" font-size="12">mechflow</tspan> &amp; <tspan class="mono" fill="#e2e8f0" font-size="12">swcncdim</tspan> — Mechanical</text>
+  <text x="752" y="201" class="sans" fill="#94a3b8" font-size="12">RFQ/inspection &amp; SOLIDWORKS CNC C# add-in</text>
+
+  <rect x="740" y="216" width="296" height="24" rx="6" fill="#060b16" stroke="#1e293b"/>
+  <g clip-path="url(#clipCol3)">
+    <rect x="620" y="216" width="120" height="24" fill="url(#scanEmerald)" fill-opacity="0.22">
+      <animate attributeName="x" from="620" to="1060" dur="3.8s" begin="1.4s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+  <text x="888" y="232" text-anchor="middle" class="mono" fill="#6ee7b7" font-size="10" font-weight="600">INDEXEDDB / POSTGRES / CAD → PRODUCTION</text>
+</svg>

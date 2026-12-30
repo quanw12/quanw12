@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="235" height="40" viewBox="0 0 235 40" role="img" aria-label="Open to Internships and Collaboration">
+  <defs>
+    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#22d3ee" stop-opacity="0.55"/>
+    </linearGradient>
+    <style>
+      .p { animation: p 2s ease-in-out infinite; }
+      @keyframes p { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="233" height="38" rx="19" fill="#090f1f" stroke="url(#g)" stroke-width="1.3"/>
+  <circle cx="22" cy="20" r="11" fill="#06392c"/>
+  <circle cx="22" cy="20" r="4.2" fill="#34d399" class="p"/>
+  <text x="41" y="24" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="11.5" font-weight="600" fill="#a7f3d0">Open to DE / AI Roles ✦</text>
+</svg>

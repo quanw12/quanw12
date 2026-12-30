@@ -1,67 +1,49 @@
 <div align="center">
-  <img src="./assets/dashboard.svg" width="100%" alt="Nguyễn Kiều Anh Quân — Data Engineer in training, Ho Chi Minh City. Status: learning Spark, Airflow, Cloud. Open to collaboration. Skill growth chart for SQL, Python, Spark and a live pipeline log."/>
+  <img src="./assets/hero-constellation.svg" width="100%" alt="Nguyễn Kiều Anh Quân (@quanw12) — Data Engineering, AI Agents, and Local-First Systems Command Deck" />
 </div>
 
 <p align="center">
-  <a href="https://github.com/quanw12"><img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"/></a>
-  <a href="https://www.instagram.com/ngka_quan/"><img src="https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white" alt="Instagram"/></a>
-  <a href="mailto:nguyenkieuanhquan12@gmail.com"><img src="https://img.shields.io/badge/Gmail-D14836?style=for-the-badge&logo=gmail&logoColor=white" alt="Gmail"/></a>
-  <img src="https://komarev.com/ghpvc/?username=quanw12&label=Profile+views&color=2f80ed&style=for-the-badge" alt="profile views" />
+  <a href="mailto:nguyenkieuanhquan12@gmail.com"><img src="./assets/btn-email.svg" height="38" alt="Email nguyenkieuanhquan12@gmail.com" /></a>&nbsp;
+  <a href="https://github.com/quanw12?tab=repositories"><img src="./assets/btn-projects.svg" height="38" alt="Explore 19 Engineered Repositories" /></a>&nbsp;
+  <a href="https://www.instagram.com/ngka_quan/"><img src="./assets/btn-instagram.svg" height="38" alt="Instagram @ngka_quan" /></a>&nbsp;
+  <a href="mailto:nguyenkieuanhquan12@gmail.com?subject=Collaboration%20%2F%20Engineering%20Opportunity"><img src="./assets/btn-collab.svg" height="38" alt="Open to Data & AI Engineering Roles" /></a>
 </p>
 
----
-
-## Tech stack
-
 <div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=py%2Cmysql%2Cpostgres%2Cdocker%2Caws%2Cgcp%2Clinux%2Cbash%2Cgit%2Cgithub&perline=10&theme=dark" />
-    <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=py%2Cmysql%2Cpostgres%2Cdocker%2Caws%2Cgcp%2Clinux%2Cbash%2Cgit%2Cgithub&perline=10&theme=light" />
-    <img src="https://skillicons.dev/icons?i=py%2Cmysql%2Cpostgres%2Cdocker%2Caws%2Cgcp%2Clinux%2Cbash%2Cgit%2Cgithub&perline=10" alt="stack" />
-  </picture>
-  <br/><br/>
-  <img src="https://img.shields.io/badge/Apache_Spark-E25A1C?style=flat-square&logo=apachespark&logoColor=white" alt="Spark"/>
-  <img src="https://img.shields.io/badge/Apache_Airflow-017CEE?style=flat-square&logo=apacheairflow&logoColor=white" alt="Airflow"/>
-  <img src="https://img.shields.io/badge/Apache_Kafka-231F20?style=flat-square&logo=apachekafka&logoColor=white" alt="Kafka"/>
-  <img src="https://img.shields.io/badge/SQL_Server-CC2927?style=flat-square&logo=microsoftsqlserver&logoColor=white" alt="SQL Server"/>
+  <img src="./assets/ecosystem-spotlight.svg" width="100%" alt="01 Architectural Topology — Data Lakehouse, Agentic & Media Studio, and Local-First & Industrial Systems" />
 </div>
 
----
+<br/>
 
-## Projects
-
-<!-- cards are generated daily by .github/workflows/snake.yml into the output branch -->
 <div align="center">
-  <a href="https://github.com/quanw12/olistdatalab"><img src="https://raw.githubusercontent.com/quanw12/quanw12/output/pin-olistdatalab.svg" width="49%" alt="olistdatalab"/></a>
-  <a href="https://github.com/quanw12/agentsense"><img src="https://raw.githubusercontent.com/quanw12/quanw12/output/pin-agentsense.svg" width="49%" alt="agentsense"/></a>
-  <a href="https://github.com/quanw12/ember"><img src="https://raw.githubusercontent.com/quanw12/quanw12/output/pin-ember.svg" width="49%" alt="ember"/></a>
-  <a href="https://github.com/quanw12/futoshiki"><img src="https://raw.githubusercontent.com/quanw12/quanw12/output/pin-futoshiki.svg" width="49%" alt="futoshiki"/></a>
+  <img src="./assets/tech-matrix.svg" width="100%" alt="02 Engineering Capability Matrix — Data Platforms, AI Backend, Local-First Interfaces, and Infrastructure" />
 </div>
 
----
+<br/>
 
-## Data Engineering roadmap
-
+<!-- 03 // Featured Open-Source Bento Grid (auto-synced daily into the output branch) -->
 <div align="center">
-  <img src="./assets/roadmap.svg" width="100%" alt="Roadmap: SQL 70% done, Data Modeling 60% done, Python 65% learning, Spark 30% next, Airflow 20%, AWS/GCP 20%"/>
-</div>
-
-<sub>📚 Where I learn: [Data Engineer Handbook](https://github.com/DataExpert-io/data-engineer-handbook) · [DE Zoomcamp](https://github.com/DataTalksClub/data-engineering-zoomcamp) · [Awesome Data Engineering](https://github.com/igorbarinov/awesome-data-engineering)</sub>
-
----
-
-## Activity
-
-<div align="center">
-  <img src="https://raw.githubusercontent.com/quanw12/quanw12/output/stats.svg" width="100%" alt="GitHub stats and top languages"/>
+  <img src="./assets/section-projects-header.svg" width="100%" alt="03 Featured Open-Source Systems" />
 </div>
 
 <div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://streak-stats.demolab.com?user=quanw12&hide_border=true&background=00000000&ring=58a6ff&fire=58a6ff&currStreakNum=ffffff&sideNums=ffffff&currStreakLabel=ffffff&sideLabels=ffffff&dates=ffffff" />
-    <source media="(prefers-color-scheme: light)" srcset="https://streak-stats.demolab.com?user=quanw12&hide_border=true&background=00000000&ring=2f80ed&fire=2f80ed&currStreakNum=2f80ed&sideNums=434d58&currStreakLabel=434d58&sideLabels=434d58&dates=434d58" />
-    <img src="https://streak-stats.demolab.com?user=quanw12&hide_border=true&background=00000000&ring=2f80ed&fire=2f80ed&currStreakNum=2f80ed&sideNums=434d58&currStreakLabel=434d58&sideLabels=434d58&dates=434d58" alt="GitHub Streak" />
-  </picture>
+  <a href="https://github.com/quanw12/olistdatalab">
+    <img src="https://raw.githubusercontent.com/quanw12/quanw12/output/pin-wide-olistdatalab.svg" width="100%" alt="olistdatalab — End-to-end Data Engineering Lakehouse & 32-Week Vault" />
+  </a>
+</div>
+
+<div align="center">
+  <a href="https://github.com/quanw12/agentsense"><img src="https://raw.githubusercontent.com/quanw12/quanw12/output/pin-agentsense.svg" width="49%" alt="agentsense — Multi-Agent CLI Desktop Cockpit" /></a>
+  <a href="https://github.com/quanw12/ember"><img src="https://raw.githubusercontent.com/quanw12/quanw12/output/pin-ember.svg" width="49%" alt="ember — Offline-First Fitness & GPS Running PWA" /></a>
+  <a href="https://github.com/quanw12/fitcv"><img src="https://raw.githubusercontent.com/quanw12/quanw12/output/pin-fitcv.svg" width="49%" alt="fitcv — AI-Assisted CV Screening & Hiring Platform" /></a>
+  <a href="https://github.com/quanw12/futoshiki"><img src="https://raw.githubusercontent.com/quanw12/quanw12/output/pin-futoshiki.svg" width="49%" alt="futoshiki — AI Constraint Satisfaction Puzzle Solver" /></a>
+</div>
+
+<br/>
+
+<!-- 04 // Live GitHub Telemetry & Cyber-Neon Contribution Grid -->
+<div align="center">
+  <img src="https://raw.githubusercontent.com/quanw12/quanw12/output/stats.svg" width="100%" alt="04 Live GitHub Telemetry and Codebase Language Spectrum" />
 </div>
 
 <br/>
@@ -70,13 +52,14 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/quanw12/quanw12/output/github-contribution-grid-snake-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/quanw12/quanw12/output/github-contribution-grid-snake.svg" />
-    <img src="https://raw.githubusercontent.com/quanw12/quanw12/output/github-contribution-grid-snake.svg" alt="Contribution snake" />
+    <img src="https://raw.githubusercontent.com/quanw12/quanw12/output/github-contribution-grid-snake-dark.svg" width="100%" alt="Cyber-Neon Contribution Snake" />
   </picture>
 </div>
 
----
+<br/>
 
 <div align="center">
-  <sub>💬 Got a data question or want to team up? <a href="mailto:nguyenkieuanhquan12@gmail.com">Drop me an email</a>.</sub>
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=2f80ed,58a6ff&height=100&section=footer" width="100%"/>
+  <a href="mailto:nguyenkieuanhquan12@gmail.com">
+    <img src="./assets/footer.svg" width="100%" alt="Let's Build Reliable Data & AI Systems Together — Nguyễn Kiều Anh Quân (@quanw12)" />
+  </a>
 </div>
