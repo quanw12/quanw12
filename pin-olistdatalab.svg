@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="154" viewBox="0 0 500 154" role="img" aria-label="olistdatalab">
+  <style>
+    text { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Ubuntu, Arial, sans-serif; }
+    .mono { font-family: 'Fira Code', 'JetBrains Mono', Consolas, monospace; }
+  </style>
+
+  <!-- Card Frame & Service Top Bar -->
+  <rect x="0.5" y="0.5" width="499" height="153" rx="10" fill="#171a20" stroke="#2a2f37"/>
+  <path d="M 1,11 A 10,10 0 0,1 11,1 L 489,1 A 10,10 0 0,1 499,11 L 499,40 L 1,40 Z" fill="#12151b"/>
+  <line x1="1" y1="40" x2="499" y2="40" stroke="#232830"/>
+
+  <!-- Service LED + Name + Language Pill -->
+  <circle cx="22" cy="21" r="4.5" fill="#5794f2"/>
+  <text x="35" y="25.5" fill="#f0f3f6" font-size="15.5" font-weight="700" class="mono">olistdatalab</text>
+  <text x="157" y="25" fill="#8b949e" font-size="12.5" class="mono">↗</text>
+
+  <rect x="415" y="10" width="67" height="21" rx="10.5" fill="#171a20" stroke="#2c333e"/>
+  <circle cx="425" cy="20.5" r="3.5" fill="#5794f2"/>
+  <text x="458" y="24.5" text-anchor="middle" fill="#d8d9da" font-size="11" class="mono">Python</text>
+
+  <!-- Description -->
+  <text x="22" y="68" fill="#9ea7b3" font-size="13">End-to-end data engineering platform on Olist e-commerce</text>
+  <text x="22" y="88" fill="#9ea7b3" font-size="13">data: ingestion with contracts, DuckDB/Parquet lakehouse…</text>
+
+  <!-- Bottom Module Tags + Mini Telemetry Sparkline -->
+  <line x1="22" y1="108" x2="478" y2="108" stroke="#222730"/>
+  <rect x="22" y="118" width="107" height="20" rx="4" fill="#0f1116" stroke="#262c35"/>
+  <text x="76" y="131.5" text-anchor="middle" fill="#8b949e" font-size="10.5" class="mono">apache-airflow</text>
+  <rect x="135" y="118" width="94" height="20" rx="4" fill="#0f1116" stroke="#262c35"/>
+  <text x="182" y="131.5" text-anchor="middle" fill="#8b949e" font-size="10.5" class="mono">apache-kafka</text>
+  <path transform="translate(366 119)" d="M0,12 L10,12 L15,5 L21,17 L27,3 L33,14 L39,10 L52,10" fill="none" stroke="#5794f2" stroke-opacity="0.7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="478" y="132" text-anchor="end" fill="#6e7681" font-size="10.5" class="mono">2026-11</text>
+</svg>

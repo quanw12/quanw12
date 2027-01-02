@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="154" viewBox="0 0 500 154" role="img" aria-label="ember">
+  <style>
+    text { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Ubuntu, Arial, sans-serif; }
+    .mono { font-family: 'Fira Code', 'JetBrains Mono', Consolas, monospace; }
+  </style>
+
+  <!-- Card Frame & Service Top Bar -->
+  <rect x="0.5" y="0.5" width="499" height="153" rx="10" fill="#171a20" stroke="#2a2f37"/>
+  <path d="M 1,11 A 10,10 0 0,1 11,1 L 489,1 A 10,10 0 0,1 499,11 L 499,40 L 1,40 Z" fill="#12151b"/>
+  <line x1="1" y1="40" x2="499" y2="40" stroke="#232830"/>
+
+  <!-- Service LED + Name + Language Pill -->
+  <circle cx="22" cy="21" r="4.5" fill="#38bdf8"/>
+  <text x="35" y="25.5" fill="#f0f3f6" font-size="15.5" font-weight="700" class="mono">ember</text>
+  <text x="90" y="25" fill="#8b949e" font-size="12.5" class="mono">↗</text>
+
+  <rect x="386" y="10" width="96" height="21" rx="10.5" fill="#171a20" stroke="#2c333e"/>
+  <circle cx="396" cy="20.5" r="3.5" fill="#38bdf8"/>
+  <text x="444" y="24.5" text-anchor="middle" fill="#d8d9da" font-size="11" class="mono">TypeScript</text>
+
+  <!-- Description -->
+  <text x="22" y="68" fill="#9ea7b3" font-size="13">A local-first fitness PWA for gym workouts, GPS running,</text>
+  <text x="22" y="88" fill="#9ea7b3" font-size="13">and body progress tracking. Build consistent habits, log…</text>
+
+  <!-- Bottom Module Tags + Mini Telemetry Sparkline -->
+  <line x1="22" y1="108" x2="478" y2="108" stroke="#222730"/>
+  <rect x="22" y="118" width="62" height="20" rx="4" fill="#0f1116" stroke="#262c35"/>
+  <text x="53" y="131.5" text-anchor="middle" fill="#8b949e" font-size="10.5" class="mono">fitness</text>
+  <rect x="90" y="118" width="94" height="20" rx="4" fill="#0f1116" stroke="#262c35"/>
+  <text x="136" y="131.5" text-anchor="middle" fill="#8b949e" font-size="10.5" class="mono">gps-tracking</text>
+  <rect x="190" y="118" width="88" height="20" rx="4" fill="#0f1116" stroke="#262c35"/>
+  <text x="233" y="131.5" text-anchor="middle" fill="#8b949e" font-size="10.5" class="mono">local-first</text>
+  <path transform="translate(366 119)" d="M0,14 C10,14 16,5 26,8 C36,11 42,3 52,4" fill="none" stroke="#38bdf8" stroke-opacity="0.7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="478" y="132" text-anchor="end" fill="#6e7681" font-size="10.5" class="mono">2026-12</text>
+</svg>

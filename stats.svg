@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="244" viewBox="0 0 1000 244" role="img" aria-label="GitHub telemetry and language donut chart">
+  <style>
+    text { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Ubuntu, Arial, sans-serif; }
+    .mono { font-family: 'Fira Code', 'JetBrains Mono', Consolas, monospace; }
+    .fade { opacity: 0; animation: fade .5s ease-out forwards; }
+    @keyframes fade { to { opacity: 1; } }
+  </style>
+
+  <rect x="0.5" y="0.5" width="999" height="243" rx="14" fill="#0f1116" stroke="#262b33"/>
+
+  <!-- Left Panel: Radial Stat Tiles -->
+  <rect x="16" y="14" width="472" height="216" rx="8" fill="#171a20" stroke="#2a2f37"/>
+  <text x="32" y="37" fill="#d8d9da" font-size="12.5" font-weight="600">GitHub telemetry</text>
+  <text x="472" y="37" text-anchor="end" fill="#73bf69" font-size="10.5" class="mono">● live API</text>
+  <line x1="16" y1="48" x2="488" y2="48" stroke="#232830"/>
+  <g class="fade" style="animation-delay:0.00s">
+    <rect x="32" y="62" width="212" height="70" rx="6" fill="#0f1116" stroke="#242932"/>
+    <text x="46" y="84" fill="#8b949e" font-size="10" font-weight="600" letter-spacing="0.9" class="mono">TOTAL COMMITS</text>
+    <text x="46" y="114" fill="#f0f3f6" font-size="23" font-weight="700" class="mono">517</text>
+    <g transform="translate(212 98) rotate(-90)">
+      <circle r="16" fill="none" stroke="#222730" stroke-width="4"/>
+      <circle r="16" fill="none" stroke="#5794f2" stroke-width="4" stroke-linecap="round" stroke-dasharray="52.0 100.5"/>
+    </g>
+    <circle cx="212" cy="98" r="3.5" fill="#5794f2"/>
+  </g>
+  <g class="fade" style="animation-delay:0.08s">
+    <rect x="256" y="62" width="212" height="70" rx="6" fill="#0f1116" stroke="#242932"/>
+    <text x="270" y="84" fill="#8b949e" font-size="10" font-weight="600" letter-spacing="0.9" class="mono">PUBLIC REPOS</text>
+    <text x="270" y="114" fill="#f0f3f6" font-size="23" font-weight="700" class="mono">6</text>
+    <g transform="translate(436 98) rotate(-90)">
+      <circle r="16" fill="none" stroke="#222730" stroke-width="4"/>
+      <circle r="16" fill="none" stroke="#73bf69" stroke-width="4" stroke-linecap="round" stroke-dasharray="60.3 100.5"/>
+    </g>
+    <circle cx="436" cy="98" r="3.5" fill="#73bf69"/>
+  </g>
+  <g class="fade" style="animation-delay:0.16s">
+    <rect x="32" y="144" width="212" height="70" rx="6" fill="#0f1116" stroke="#242932"/>
+    <text x="46" y="166" fill="#8b949e" font-size="10" font-weight="600" letter-spacing="0.9" class="mono">CODE VOLUME</text>
+    <text x="46" y="196" fill="#f0f3f6" font-size="23" font-weight="700" class="mono">5.0 MB</text>
+    <g transform="translate(212 180) rotate(-90)">
+      <circle r="16" fill="none" stroke="#222730" stroke-width="4"/>
+      <circle r="16" fill="none" stroke="#ff9830" stroke-width="4" stroke-linecap="round" stroke-dasharray="82.4 100.5"/>
+    </g>
+    <circle cx="212" cy="180" r="3.5" fill="#ff9830"/>
+  </g>
+  <g class="fade" style="animation-delay:0.24s">
+    <rect x="256" y="144" width="212" height="70" rx="6" fill="#0f1116" stroke="#242932"/>
+    <text x="270" y="166" fill="#8b949e" font-size="10" font-weight="600" letter-spacing="0.9" class="mono">LANGUAGES</text>
+    <text x="270" y="196" fill="#f0f3f6" font-size="23" font-weight="700" class="mono">11</text>
+    <g transform="translate(436 180) rotate(-90)">
+      <circle r="16" fill="none" stroke="#222730" stroke-width="4"/>
+      <circle r="16" fill="none" stroke="#fade2a" stroke-width="4" stroke-linecap="round" stroke-dasharray="79.0 100.5"/>
+    </g>
+    <circle cx="436" cy="180" r="3.5" fill="#fade2a"/>
+  </g>
+
+  <!-- Right Panel: Donut Ring Chart + Breakdown -->
+  <rect x="502" y="14" width="482" height="216" rx="8" fill="#171a20" stroke="#2a2f37"/>
+  <text x="520" y="37" fill="#d8d9da" font-size="12.5" font-weight="600">Language distribution</text>
+  <text x="966" y="37" text-anchor="end" fill="#8b949e" font-size="10.5" class="mono">top 6 languages</text>
+  <line x1="502" y1="48" x2="984" y2="48" stroke="#232830"/>
+
+  <!-- Donut Ring -->
+  <g transform="translate(596, 140) rotate(-90)">
+    <circle r="52" fill="none" stroke="#222730" stroke-width="14"/>
+    <circle r="52" fill="none" stroke="#5794f2" stroke-width="14" stroke-dasharray="107.68 326.73" stroke-dashoffset="-0.00"/>
+    <circle r="52" fill="none" stroke="#38bdf8" stroke-width="14" stroke-dasharray="92.69 326.73" stroke-dashoffset="-110.68"/>
+    <circle r="52" fill="none" stroke="#fade2a" stroke-width="14" stroke-dasharray="54.66 326.73" stroke-dashoffset="-206.37"/>
+    <circle r="52" fill="none" stroke="#f0883e" stroke-width="14" stroke-dasharray="32.43 326.73" stroke-dashoffset="-264.03"/>
+    <circle r="52" fill="none" stroke="#b877d9" stroke-width="14" stroke-dasharray="22.96 326.73" stroke-dashoffset="-299.46"/>
+    <circle r="52" fill="none" stroke="#79c0ff" stroke-width="14" stroke-dasharray="2.00 326.73" stroke-dashoffset="-325.41"/>
+  </g>
+  <text x="596" y="138" text-anchor="middle" fill="#f0f3f6" font-size="13.5" font-weight="700" class="mono">5.0 MB</text>
+  <text x="596" y="153" text-anchor="middle" fill="#8b949e" font-size="9.5" class="mono">INDEXED</text>
+
+  <g class="fade" style="animation-delay:0.25s">
+    <rect x="684" y="65" width="10" height="10" rx="2.5" fill="#5794f2"/>
+    <text x="702" y="74" fill="#f0f3f6" font-size="12.5" font-weight="500">Python</text>
+    <rect x="806" y="67" width="92" height="5" rx="2.5" fill="#222730"/>
+    <rect x="806" y="67" width="31.2" height="5" rx="2.5" fill="#5794f2"/>
+    <text x="966" y="74" text-anchor="end" fill="#8b949e" font-size="11.5" class="mono">33.9%</text>
+  </g>
+  <g class="fade" style="animation-delay:0.31s">
+    <rect x="684" y="91" width="10" height="10" rx="2.5" fill="#38bdf8"/>
+    <text x="702" y="100" fill="#f0f3f6" font-size="12.5" font-weight="500">TypeScript</text>
+    <rect x="806" y="93" width="92" height="5" rx="2.5" fill="#222730"/>
+    <rect x="806" y="93" width="26.9" height="5" rx="2.5" fill="#38bdf8"/>
+    <text x="966" y="100" text-anchor="end" fill="#8b949e" font-size="11.5" class="mono">29.3%</text>
+  </g>
+  <g class="fade" style="animation-delay:0.37s">
+    <rect x="684" y="117" width="10" height="10" rx="2.5" fill="#fade2a"/>
+    <text x="702" y="126" fill="#f0f3f6" font-size="12.5" font-weight="500">JavaScript</text>
+    <rect x="806" y="119" width="92" height="5" rx="2.5" fill="#222730"/>
+    <rect x="806" y="119" width="16.2" height="5" rx="2.5" fill="#fade2a"/>
+    <text x="966" y="126" text-anchor="end" fill="#8b949e" font-size="11.5" class="mono">17.6%</text>
+  </g>
+  <g class="fade" style="animation-delay:0.43s">
+    <rect x="684" y="143" width="10" height="10" rx="2.5" fill="#f0883e"/>
+    <text x="702" y="152" fill="#f0f3f6" font-size="12.5" font-weight="500">HTML</text>
+    <rect x="806" y="145" width="92" height="5" rx="2.5" fill="#222730"/>
+    <rect x="806" y="145" width="10.0" height="5" rx="2.5" fill="#f0883e"/>
+    <text x="966" y="152" text-anchor="end" fill="#8b949e" font-size="11.5" class="mono">10.8%</text>
+  </g>
+  <g class="fade" style="animation-delay:0.49s">
+    <rect x="684" y="169" width="10" height="10" rx="2.5" fill="#b877d9"/>
+    <text x="702" y="178" fill="#f0f3f6" font-size="12.5" font-weight="500">CSS</text>
+    <rect x="806" y="171" width="92" height="5" rx="2.5" fill="#222730"/>
+    <rect x="806" y="171" width="7.3" height="5" rx="2.5" fill="#b877d9"/>
+    <text x="966" y="178" text-anchor="end" fill="#8b949e" font-size="11.5" class="mono">7.9%</text>
+  </g>
+  <g class="fade" style="animation-delay:0.55s">
+    <rect x="684" y="195" width="10" height="10" rx="2.5" fill="#79c0ff"/>
+    <text x="702" y="204" fill="#f0f3f6" font-size="12.5" font-weight="500">PowerShell</text>
+    <rect x="806" y="197" width="92" height="5" rx="2.5" fill="#222730"/>
+    <rect x="806" y="197" width="6.0" height="5" rx="2.5" fill="#79c0ff"/>
+    <text x="966" y="204" text-anchor="end" fill="#8b949e" font-size="11.5" class="mono">0.4%</text>
+  </g>
+</svg>
