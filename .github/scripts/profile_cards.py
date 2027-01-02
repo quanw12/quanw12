@@ -1,14 +1,15 @@
-"""Generate Grafana-styled stats panel and clean repository cards for the profile README.
+"""Generate instrument-grade stats panel (with SVG Donut chart) and Service Monitor repo cards.
 
 Runs in the "generate profile assets" workflow and writes SVGs into the output dir:
-  stats.svg          - Grafana stat panel + top languages breakdown (1000x224)
-  pin-<repo>.svg     - Clean Grafana/GitHub hybrid card per owned repo (500x142)
+  stats.svg          - 4 radial-ring stat tiles + multi-segment language Donut chart (1000x244)
+  pin-<repo>.svg     - Service Monitor widget card per owned repo (500x156)
 
 Usage: python profile_cards.py <out_dir>   (env: GH_USER, GITHUB_TOKEN optional)
 """
 from __future__ import annotations
 
 import json
+import math
 import os
 import sys
 import urllib.request
@@ -17,11 +18,12 @@ from xml.sax.saxutils import escape
 USER = os.environ.get("GH_USER", "quanw12")
 TOKEN = os.environ.get("GITHUB_TOKEN")
 
-CANVAS = "#111217"
-PANEL = "#181b1f"
-BORDER = "#2c3235"
-TEXT = "#e6edf3"
-MUTED = "#8e8e9e"
+CHASSIS = "#0f1116"
+PANEL = "#171a20"
+HEADER = "#12151b"
+BORDER = "#2a2f37"
+TEXT = "#f0f3f6"
+MUTED = "#8b949e"
 BLUE = "#5794f2"
 GREEN = "#73bf69"
 ORANGE = "#ff9830"
@@ -32,16 +34,16 @@ MONO = "'Fira Code', 'JetBrains Mono', Consolas, monospace"
 
 LANG_COLORS = {
     "Python": "#5794f2",
-    "TypeScript": "#3178c6",
+    "TypeScript": "#38bdf8",
     "JavaScript": "#fade2a",
     "SQL": "#ff9830",
     "TSQL": "#ff9830",
     "PLpgSQL": "#336790",
     "Jupyter Notebook": "#DA5B0B",
-    "HTML": "#e0752d",
+    "HTML": "#f0883e",
     "CSS": "#b877d9",
     "Shell": "#73bf69",
-    "PowerShell": "#5794f2",
+    "PowerShell": "#79c0ff",
     "Dockerfile": "#384d54",
     "C++": "#f2495c",
     "C": "#8e8e9e",
@@ -77,7 +79,7 @@ def fmt_bytes(n: int) -> str:
     return f"{n} B"
 
 
-def wrap(text: str, width: int = 58, lines: int = 2) -> list[str]:
+def wrap(text: str, width: int = 57, lines: int = 2) -> list[str]:
     words, out, cur = text.split(), [], ""
     for w in words:
         if cur and len(cur) + len(w) + 1 > width:
@@ -93,129 +95,161 @@ def wrap(text: str, width: int = 58, lines: int = 2) -> list[str]:
     return out
 
 
-def stats_svg(stats: list[tuple[str, str, str]], langs: list[tuple[str, int]]) -> str:
-    sparks = [
-        "M0,16 C14,15 24,11 38,9 C50,7 60,4 72,2",
-        "M0,15 C16,14 28,12 42,8 C54,6 64,5 72,3",
-        "M0,16 C18,15 30,10 44,9 C56,7 64,4 72,2",
-        "M0,14 C16,14 30,11 46,8 C58,6 66,5 72,4",
-    ]
+def stats_svg(
+    stats: list[tuple[str, str, str, float]],
+    langs: list[tuple[str, int]],
+    total_bytes: int,
+) -> str:
+    # 4 left tiles with mini radial ring indicators (r=16 -> circumference 100.53)
+    ring_c = 2.0 * math.pi * 16.0
     tiles = ""
-    for i, (label, value, color) in enumerate(stats):
-        cx = 32 + (i % 2) * 226
-        cy = 62 + (i // 2) * 74
-        tiles += f"""  <g class="fade" style="animation-delay:{0.1 * i:.2f}s">
-    <rect x="{cx}" y="{cy}" width="212" height="64" rx="4" fill="{CANVAS}" stroke="#24292e"/>
-    <text x="{cx + 14}" y="{cy + 20}" fill="{MUTED}" font-size="10.5" font-weight="600" letter-spacing="0.8">{escape(label.upper())}</text>
-    <text x="{cx + 14}" y="{cy + 48}" fill="{color}" font-size="24" font-weight="700" font-family="{MONO}">{escape(value)}</text>
-    <path transform="translate({cx + 126} {cy + 34})" d="{sparks[i % 4]}" fill="none" stroke="{color}" stroke-opacity="0.55" stroke-width="1.8" stroke-linecap="round"/>
+    for i, (label, value, color, fill_ratio) in enumerate(stats):
+        cx = 32 + (i % 2) * 224
+        cy = 62 + (i // 2) * 82
+        dash = ring_c * max(0.15, min(0.95, fill_ratio))
+        tiles += f"""  <g class="fade" style="animation-delay:{0.08 * i:.2f}s">
+    <rect x="{cx}" y="{cy}" width="212" height="70" rx="6" fill="{CHASSIS}" stroke="#242932"/>
+    <text x="{cx + 14}" y="{cy + 22}" fill="{MUTED}" font-size="10" font-weight="600" letter-spacing="0.9" class="mono">{escape(label.upper())}</text>
+    <text x="{cx + 14}" y="{cy + 52}" fill="{TEXT}" font-size="23" font-weight="700" class="mono">{escape(value)}</text>
+    <g transform="translate({cx + 180} {cy + 36}) rotate(-90)">
+      <circle r="16" fill="none" stroke="#222730" stroke-width="4"/>
+      <circle r="16" fill="none" stroke="{color}" stroke-width="4" stroke-linecap="round" stroke-dasharray="{dash:.1f} {ring_c:.1f}"/>
+    </g>
+    <circle cx="{cx + 180}" cy="{cy + 36}" r="3.5" fill="{color}"/>
   </g>
 """
 
-    total = sum(b for _, b in langs) or 1
-    bar, legend, bx = "", "", 528.0
-    bar_w = 438.0
+    # Multi-segment Donut Chart around (598, 138), r = 52
+    donut_r = 52.0
+    donut_c = 2.0 * math.pi * donut_r
+    grand = sum(b for _, b in langs) or 1
+    arcs = ""
+    legend = ""
+    offset = 0.0
+
     for i, (name, size) in enumerate(langs):
-        w = max(3.0, bar_w * size / total)
-        if bx + w > 528.0 + bar_w:
-            w = max(0.0, 528.0 + bar_w - bx)
+        frac = size / grand
+        seg = max(2.0, donut_c * frac - 3.0)
         color = lang_color(name, i)
-        bar += f'      <rect x="{bx:.1f}" y="68" width="{w:.1f}" height="12" fill="{color}"/>\n'
-        bx += w
+        arcs += (
+            f'    <circle r="{donut_r:.0f}" fill="none" stroke="{color}" stroke-width="14" '
+            f'stroke-dasharray="{seg:.2f} {donut_c:.2f}" stroke-dashoffset="{-offset:.2f}"/>\n'
+        )
+        offset += donut_c * frac
 
-        lx = 528 + (i % 2) * 222
-        ly = 116 + (i // 2) * 32
-        pct = 100 * size / total
-        legend += f"""  <g class="fade" style="animation-delay:{0.35 + 0.07 * i:.2f}s">
-    <rect x="{lx}" y="{ly - 9}" width="10" height="10" rx="2" fill="{color}"/>
-    <text x="{lx + 18}" y="{ly}" fill="{TEXT}" font-size="13" font-weight="500">{escape(name)}</text>
-    <text x="{lx + 196}" y="{ly}" text-anchor="end" fill="{MUTED}" font-size="12" font-family="{MONO}">{pct:.1f}%</text>
+        ly = 74 + i * 26
+        pct = 100.0 * frac
+        bar_fill = max(6.0, 92.0 * frac)
+        legend += f"""  <g class="fade" style="animation-delay:{0.25 + 0.06 * i:.2f}s">
+    <rect x="684" y="{ly - 9}" width="10" height="10" rx="2.5" fill="{color}"/>
+    <text x="702" y="{ly}" fill="{TEXT}" font-size="12.5" font-weight="500">{escape(name)}</text>
+    <rect x="806" y="{ly - 7}" width="92" height="5" rx="2.5" fill="#222730"/>
+    <rect x="806" y="{ly - 7}" width="{bar_fill:.1f}" height="5" rx="2.5" fill="{color}"/>
+    <text x="966" y="{ly}" text-anchor="end" fill="{MUTED}" font-size="11.5" class="mono">{pct:.1f}%</text>
   </g>
 """
+
     if not langs:
-        legend = f'  <text x="528" y="120" fill="{MUTED}" font-size="13">No language data yet</text>\n'
+        legend = f'  <text x="684" y="138" fill="{MUTED}" font-size="13">No language data yet</text>\n'
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="224" viewBox="0 0 1000 224" role="img" aria-label="GitHub stats and top languages">
-  <defs>
-    <clipPath id="barClip">
-      <rect x="528" y="68" width="0" height="12" rx="4">
-        <animate attributeName="width" from="0" to="438" dur="1.1s" begin="0.15s" fill="freeze"/>
-      </rect>
-    </clipPath>
-    <style>
-      text {{ font-family: {SANS}; }}
-      .fade {{ opacity: 0; animation: fade .5s ease-out forwards; }}
-      @keyframes fade {{ to {{ opacity: 1; }} }}
-    </style>
-  </defs>
+    vol_str = fmt_bytes(total_bytes)
 
-  <rect x="0.5" y="0.5" width="999" height="223" rx="12" fill="{CANVAS}" stroke="#262b31"/>
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="244" viewBox="0 0 1000 244" role="img" aria-label="GitHub telemetry and language donut chart">
+  <style>
+    text {{ font-family: {SANS}; }}
+    .mono {{ font-family: {MONO}; }}
+    .fade {{ opacity: 0; animation: fade .5s ease-out forwards; }}
+    @keyframes fade {{ to {{ opacity: 1; }} }}
+  </style>
 
-  <!-- Left Panel: Stats -->
-  <rect x="16" y="14" width="474" height="196" rx="4" fill="{PANEL}" stroke="{BORDER}"/>
-  <text x="32" y="38" fill="#d8d9da" font-size="13.5" font-weight="600">GitHub telemetry</text>
-  <line x1="16" y1="48" x2="490" y2="48" stroke="#24292e"/>
+  <rect x="0.5" y="0.5" width="999" height="243" rx="14" fill="{CHASSIS}" stroke="#262b33"/>
+
+  <!-- Left Panel: Radial Stat Tiles -->
+  <rect x="16" y="14" width="472" height="216" rx="8" fill="{PANEL}" stroke="{BORDER}"/>
+  <text x="32" y="37" fill="#d8d9da" font-size="12.5" font-weight="600">GitHub telemetry</text>
+  <text x="472" y="37" text-anchor="end" fill="{GREEN}" font-size="10.5" class="mono">● live API</text>
+  <line x1="16" y1="48" x2="488" y2="48" stroke="#232830"/>
 {tiles}
-  <!-- Right Panel: Top Languages -->
-  <rect x="504" y="14" width="480" height="196" rx="4" fill="{PANEL}" stroke="{BORDER}"/>
-  <text x="528" y="38" fill="#d8d9da" font-size="13.5" font-weight="600">Top languages</text>
-  <line x1="504" y1="48" x2="984" y2="48" stroke="#24292e"/>
-  <rect x="528" y="68" width="438" height="12" rx="4" fill="#22262c"/>
-  <g clip-path="url(#barClip)">
-{bar}  </g>
+  <!-- Right Panel: Donut Ring Chart + Breakdown -->
+  <rect x="502" y="14" width="482" height="216" rx="8" fill="{PANEL}" stroke="{BORDER}"/>
+  <text x="520" y="37" fill="#d8d9da" font-size="12.5" font-weight="600">Language distribution</text>
+  <text x="966" y="37" text-anchor="end" fill="{MUTED}" font-size="10.5" class="mono">top {len(langs)} languages</text>
+  <line x1="502" y1="48" x2="984" y2="48" stroke="#232830"/>
+
+  <!-- Donut Ring -->
+  <g transform="translate(596, 140) rotate(-90)">
+    <circle r="{donut_r:.0f}" fill="none" stroke="#222730" stroke-width="14"/>
+{arcs}  </g>
+  <text x="596" y="138" text-anchor="middle" fill="{TEXT}" font-size="13.5" font-weight="700" class="mono">{escape(vol_str)}</text>
+  <text x="596" y="153" text-anchor="middle" fill="{MUTED}" font-size="9.5" class="mono">INDEXED</text>
+
 {legend}</svg>
 """
 
 
-def pin_svg(repo: dict) -> str:
+def pin_svg(repo: dict, idx: int = 0) -> str:
     name = repo["name"]
-    desc = repo.get("description") or "No description yet."
+    desc = repo.get("description") or "Modular software system."
     lines = "".join(
-        f'  <text x="26" y="{65 + 19 * i}" fill="{MUTED}" font-size="13">{escape(line)}</text>\n'
+        f'  <text x="22" y="{68 + 20 * i}" fill="#9ea7b3" font-size="13">{escape(line)}</text>\n'
         for i, line in enumerate(wrap(desc, width=57, lines=2))
     )
 
-    lang = repo.get("language") or ""
-    accent = lang_color(lang) if lang else BLUE
+    lang = repo.get("language") or "System"
+    accent = lang_color(lang, idx)
 
-    lang_badge = ""
-    if lang:
-        lang_badge = (
-            f'  <circle cx="{476 - len(lang) * 7.2:.0f}" cy="31" r="4.5" fill="{accent}"/>\n'
-            f'  <text x="480" y="35" text-anchor="end" fill="#ccccdc" font-size="12" font-family="{MONO}">{escape(lang)}</text>\n'
-        )
-
+    pill_w = len(lang) * 7.2 + 24
     topics = (repo.get("topics") or [])[:3]
-    pills, px = "", 26.0
+    pills, px = "", 22.0
     for t in topics:
         lbl = t.lower()[:18]
-        pw = len(lbl) * 6.6 + 16
-        if px + pw > 370:
+        pw = len(lbl) * 6.5 + 16
+        if px + pw > 350:
             break
         pills += (
-            f'  <rect x="{px:.0f}" y="106" width="{pw:.0f}" height="19" rx="3" fill="{CANVAS}" stroke="#262b31"/>\n'
-            f'  <text x="{px + pw / 2:.0f}" y="119" text-anchor="middle" fill="{MUTED}" font-size="10.5" font-family="{MONO}">{escape(lbl)}</text>\n'
+            f'  <rect x="{px:.0f}" y="118" width="{pw:.0f}" height="20" rx="4" fill="{CHASSIS}" stroke="#262c35"/>\n'
+            f'  <text x="{px + pw / 2:.0f}" y="131.5" text-anchor="middle" fill="{MUTED}" font-size="10.5" class="mono">{escape(lbl)}</text>\n'
         )
         px += pw + 6
 
-    stars = repo.get("stargazers_count", 0)
-    forks = repo.get("forks_count", 0)
-    updated = (repo.get("pushed_at") or "")[:7]
-    right_meta = f"★ {fmt(stars)}" + (f"  ⑂ {fmt(forks)}" if forks else "") if stars else f"updated {updated}"
+    waves = [
+        "M0,12 L10,12 L15,5 L21,17 L27,3 L33,14 L39,10 L52,10",
+        "M0,14 C10,14 16,5 26,8 C36,11 42,3 52,4",
+        "M0,13 L12,9 L24,14 L36,4 L52,7",
+        "M0,15 C14,12 22,4 34,7 C42,9 46,3 52,3",
+    ]
+    wave = waves[idx % len(waves)]
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="500" height="140" viewBox="0 0 500 140" role="img" aria-label="{escape(name)}">
+    stars = repo.get("stargazers_count", 0)
+    updated = (repo.get("pushed_at") or "")[:7]
+    status_lbl = f"★ {fmt(stars)}" if stars else updated
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="500" height="154" viewBox="0 0 500 154" role="img" aria-label="{escape(name)}">
   <style>
     text {{ font-family: {SANS}; }}
-    .fade {{ opacity: 0; animation: fade .5s ease-out forwards; }}
-    @keyframes fade {{ to {{ opacity: 1; }} }}
+    .mono {{ font-family: {MONO}; }}
   </style>
-  <rect x="0.5" y="0.5" width="499" height="139" rx="8" fill="{PANEL}" stroke="{BORDER}"/>
-  <rect x="0.5" y="16" width="3" height="108" rx="1.5" fill="{accent}"/>
-  <g class="fade">
-    <path transform="translate(26 22)" fill="{MUTED}" d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.087a.249.249 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"/>
-    <text x="50" y="35" fill="{BLUE}" font-size="16.5" font-weight="700">{escape(name)}</text>
-{lang_badge}{lines}{pills}    <text x="480" y="120" text-anchor="end" fill="#6e7681" font-size="11" font-family="{MONO}">{escape(right_meta)}</text>
-  </g>
+
+  <!-- Card Frame & Service Top Bar -->
+  <rect x="0.5" y="0.5" width="499" height="153" rx="10" fill="{PANEL}" stroke="{BORDER}"/>
+  <path d="M 1,11 A 10,10 0 0,1 11,1 L 489,1 A 10,10 0 0,1 499,11 L 499,40 L 1,40 Z" fill="{HEADER}"/>
+  <line x1="1" y1="40" x2="499" y2="40" stroke="#232830"/>
+
+  <!-- Service LED + Name + Language Pill -->
+  <circle cx="22" cy="21" r="4.5" fill="{accent}"/>
+  <text x="35" y="25.5" fill="{TEXT}" font-size="15.5" font-weight="700" class="mono">{escape(name)}</text>
+  <text x="{42 + len(name) * 9.6:.0f}" y="25" fill="{MUTED}" font-size="12.5" class="mono">↗</text>
+
+  <rect x="{482 - pill_w:.0f}" y="10" width="{pill_w:.0f}" height="21" rx="10.5" fill="{PANEL}" stroke="#2c333e"/>
+  <circle cx="{492 - pill_w:.0f}" cy="20.5" r="3.5" fill="{accent}"/>
+  <text x="{488 - pill_w / 2 + 4:.0f}" y="24.5" text-anchor="middle" fill="#d8d9da" font-size="11" class="mono">{escape(lang)}</text>
+
+  <!-- Description -->
+{lines}
+  <!-- Bottom Module Tags + Mini Telemetry Sparkline -->
+  <line x1="22" y1="108" x2="478" y2="108" stroke="#222730"/>
+{pills}  <path transform="translate(366 119)" d="{wave}" fill="none" stroke="{accent}" stroke-opacity="0.7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="478" y="132" text-anchor="end" fill="#6e7681" font-size="10.5" class="mono">{escape(status_lbl)}</text>
 </svg>
 """
 
@@ -241,27 +275,28 @@ def main() -> None:
     total_bytes = sum(langs.values())
     top = sorted(langs.items(), key=lambda kv: kv[1], reverse=True)[:6]
     total_stars = sum(r.get("stargazers_count", 0) for r in repos)
+    pub_count = user.get("public_repos", len(repos))
 
     fourth = (
-        ("Stars earned", fmt(total_stars), YELLOW)
+        ("Stars earned", fmt(total_stars), YELLOW, min(1.0, total_stars / 50.0))
         if total_stars >= 5
-        else ("Languages", str(len(langs)), YELLOW)
+        else ("Languages", str(len(langs)), YELLOW, min(0.92, len(langs) / 14.0))
     )
     stats = [
-        ("Total commits", fmt(commits), BLUE),
-        ("Public repos", fmt(user.get("public_repos", len(repos))), GREEN),
-        ("Open-source code", fmt_bytes(total_bytes), ORANGE),
+        ("Total commits", fmt(commits), BLUE, min(0.92, commits / 1000.0)),
+        ("Public repos", fmt(pub_count), GREEN, min(0.85, pub_count / 10.0)),
+        ("Code volume", fmt_bytes(total_bytes), ORANGE, 0.82),
         fourth,
     ]
 
     with open(os.path.join(out, "stats.svg"), "w", encoding="utf-8") as f:
-        f.write(stats_svg(stats, top))
-    for r in repos:
+        f.write(stats_svg(stats, top, total_bytes))
+    for idx, r in enumerate(repos):
         if r["name"] == USER:
             continue
         with open(os.path.join(out, f"pin-{r['name']}.svg"), "w", encoding="utf-8") as f:
-            f.write(pin_svg(r))
-    print(f"wrote stats.svg and {len(repos)} pin cards to {out}")
+            f.write(pin_svg(r, idx))
+    print(f"wrote stats.svg and {len(repos)} service cards to {out}")
 
 
 if __name__ == "__main__":
