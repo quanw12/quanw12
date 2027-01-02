@@ -12,21 +12,21 @@
       <stop offset="100%" stop-color="#111217" stop-opacity="0"/>
     </radialGradient>
 
-    <!-- Sankey Ribbon Gradients -->
-    <linearGradient id="ribTop" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#5794f2" stop-opacity="0.45"/>
-      <stop offset="50%" stop-color="#5794f2" stop-opacity="0.22"/>
-      <stop offset="100%" stop-color="#73bf69" stop-opacity="0.45"/>
+    <!-- Sankey Ribbon Gradients (userSpaceOnUse prevents 0-height horizontal path disappearance) -->
+    <linearGradient id="ribTop" gradientUnits="userSpaceOnUse" x1="438" y1="0" x2="880" y2="0">
+      <stop offset="0%" stop-color="#5794f2" stop-opacity="0.48"/>
+      <stop offset="50%" stop-color="#5794f2" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#73bf69" stop-opacity="0.48"/>
     </linearGradient>
-    <linearGradient id="ribMid" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#ff9830" stop-opacity="0.45"/>
-      <stop offset="50%" stop-color="#fade2a" stop-opacity="0.22"/>
-      <stop offset="100%" stop-color="#5794f2" stop-opacity="0.45"/>
+    <linearGradient id="ribMid" gradientUnits="userSpaceOnUse" x1="438" y1="0" x2="730" y2="0">
+      <stop offset="0%" stop-color="#ff9830" stop-opacity="0.5"/>
+      <stop offset="50%" stop-color="#fade2a" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#5794f2" stop-opacity="0.5"/>
     </linearGradient>
-    <linearGradient id="ribBot" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#73bf69" stop-opacity="0.4"/>
-      <stop offset="50%" stop-color="#5794f2" stop-opacity="0.2"/>
-      <stop offset="100%" stop-color="#ff9830" stop-opacity="0.45"/>
+    <linearGradient id="ribBot" gradientUnits="userSpaceOnUse" x1="438" y1="0" x2="880" y2="0">
+      <stop offset="0%" stop-color="#73bf69" stop-opacity="0.45"/>
+      <stop offset="50%" stop-color="#5794f2" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#ff9830" stop-opacity="0.48"/>
     </linearGradient>
 
     <!-- Equalizer Bar Gradient -->

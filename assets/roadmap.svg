@@ -1,93 +1,200 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="236" viewBox="0 0 1000 236" role="img" aria-label="Data Engineering Metro Line Roadmap — 6 stations from SQL to Cloud Lakehouse">
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="288" viewBox="0 0 1000 288" role="img" aria-label="Data Engineering 6-Stage Pipeline Roadmap — SQL, Data Modeling, Python &amp; ETL, Spark &amp; Kafka, Airflow Ops, and Cloud Lakehouse">
   <defs>
-    <linearGradient id="activeTrack" x1="0%" y1="0%" x2="100%" y2="0%">
+    <linearGradient id="railFill" gradientUnits="userSpaceOnUse" x1="20" y1="0" x2="590" y2="0">
       <stop offset="0%" stop-color="#73bf69"/>
-      <stop offset="62%" stop-color="#5794f2"/>
+      <stop offset="60%" stop-color="#5794f2"/>
       <stop offset="100%" stop-color="#ff9830"/>
     </linearGradient>
+    <radialGradient id="activeGlow" cx="50%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#ff9830" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#171a20" stop-opacity="0"/>
+    </radialGradient>
     <style>
       text { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Ubuntu, Arial, sans-serif; }
       .mono { font-family: 'Fira Code', 'JetBrains Mono', Consolas, monospace; }
-      .ptitle { fill: #d8d9da; font-size: 12.5px; font-weight: 600; }
-      .st { fill: #f0f3f6; font-size: 13px; font-weight: 700; }
-      .st-dim { fill: #9ea7b3; font-size: 13px; font-weight: 600; }
-      .sub { fill: #8b949e; font-size: 11px; }
-      .sonar { animation: sonar 2.2s ease-out infinite; }
-      @keyframes sonar {
-        0% { r: 9; stroke-opacity: 0.9; }
-        100% { r: 22; stroke-opacity: 0; }
-      }
+      .card { fill: #171a20; stroke: #2a2f37; stroke-width: 1; }
+      .card-active { fill: #191715; stroke: #ff9830; stroke-width: 1.4; }
+      .chip { fill: #101319; stroke: #252a33; stroke-width: 1; }
+      .live { animation: pulse 1.8s ease-in-out infinite; }
+      @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
     </style>
   </defs>
 
-  <!-- Outer Chassis & Inner Panel -->
-  <rect x="0.5" y="0.5" width="999" height="235" rx="14" fill="#0f1116" stroke="#262b33"/>
-  <rect x="16" y="14" width="968" height="208" rx="8" fill="#171a20" stroke="#2a2f37"/>
+  <!-- Outer Chassis -->
+  <rect x="0.5" y="0.5" width="999" height="287" rx="14" fill="#0f1116" stroke="#262b33"/>
+  <rect x="1" y="1" width="998" height="43" rx="13" fill="#14171e"/>
+  <line x1="1" y1="44" x2="999" y2="44" stroke="#242932"/>
 
   <!-- Header -->
-  <text x="34" y="36" class="ptitle">Data Engineering transit line</text>
-  <g transform="translate(966, 35)" text-anchor="end" font-size="10.5" class="mono">
-    <text x="-176" y="0" fill="#73bf69">● shipped</text>
-    <text x="-92" y="0" fill="#ff9830">◉ current</text>
-    <text x="0" y="0" fill="#6e7681">○ upcoming</text>
+  <rect x="20" y="14" width="16" height="16" rx="3" fill="#5794f2" fill-opacity="0.18" stroke="#5794f2" stroke-width="1.4"/>
+  <circle cx="28" cy="22" r="3" fill="#5794f2"/>
+  <text x="44" y="27" fill="#f0f3f6" font-size="13.5" font-weight="700">32-Week Data Engineering Pipeline</text>
+  <text x="288" y="27" fill="#6e7681" font-size="11.5" class="mono">/  olistdatalab curriculum</text>
+
+  <g transform="translate(978, 27)" text-anchor="end" font-size="10.5" class="mono">
+    <text x="-176" y="0" fill="#73bf69">● 3 solid</text>
+    <text x="-84" y="0" fill="#ff9830">◉ 2 building</text>
+    <text x="0" y="0" fill="#8b949e">○ 1 queued</text>
   </g>
-  <line x1="16" y1="48" x2="984" y2="48" stroke="#232830"/>
 
-  <!-- ==================== METRO RAILS (y = 134) ==================== -->
-  <!-- Future Track (Station 4 -> 6) -->
-  <line x1="564" y1="134" x2="900" y2="134" stroke="#2c333e" stroke-width="5" stroke-dasharray="7 6" stroke-linecap="round"/>
+  <!-- ==================== STAGE CONNECTORS (CHEVRONS AT y=150) ==================== -->
+  <g fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 168,150 L 180,150 M 176,146 L 180,150 L 176,154" stroke="#73bf69"/>
+    <path d="M 331,150 L 343,150 M 339,146 L 343,150 L 339,154" stroke="#73bf69"/>
+    <path d="M 494,150 L 506,150 M 502,146 L 506,150 L 502,154" stroke="#ff9830"/>
+    <path d="M 657,150 L 669,150 M 665,146 L 669,150 L 665,154" stroke="#48515e"/>
+    <path d="M 820,150 L 832,150 M 828,146 L 832,150 L 828,154" stroke="#3a414c"/>
+  </g>
 
-  <!-- Completed + Active Track (Station 1 -> 4) -->
-  <line x1="96" y1="134" x2="564" y2="134" stroke="url(#activeTrack)" stroke-width="6" stroke-linecap="round"/>
+  <!-- ==================== CARD 01: SQL & ENGINES (78% -> dash 112.7 of 144.5) ==================== -->
+  <g transform="translate(20, 56)">
+    <rect width="145" height="186" rx="8" class="card"/>
+    <path d="M 1,8 A 8,8 0 0,1 8,1 L 137,1 A 8,8 0 0,1 144,8 L 144,28 L 1,28 Z" fill="#12151b"/>
+    <line x1="1" y1="28" x2="144" y2="28" stroke="#232830"/>
+    <text x="12" y="19" fill="#8b949e" font-size="10" font-weight="600" class="mono">01</text>
+    <text x="133" y="19" text-anchor="end" fill="#73bf69" font-size="9.5" font-weight="700" class="mono">● SOLID</text>
 
-  <!-- Animated Express Capsule Gliding From Station 1 to Current Station 4 -->
-  <rect y="130" width="18" height="8" rx="4" fill="#ffffff" opacity="0.9">
-    <animate attributeName="x" values="96;554;554" keyTimes="0;0.78;1" dur="3.8s" repeatCount="indefinite"/>
-    <animate attributeName="opacity" values="0.95;0.95;0" keyTimes="0;0.78;1" dur="3.8s" repeatCount="indefinite"/>
+    <g transform="translate(72.5, 66) rotate(-90)">
+      <circle r="23" fill="none" stroke="#232933" stroke-width="5"/>
+      <circle r="23" fill="none" stroke="#73bf69" stroke-width="5" stroke-linecap="round" stroke-dasharray="144.5" stroke-dashoffset="144.5">
+        <animate attributeName="stroke-dashoffset" from="144.5" to="31.8" dur="1.1s" begin="0.05s" fill="freeze"/>
+      </circle>
+    </g>
+    <text x="72.5" y="70" text-anchor="middle" fill="#f0f3f6" font-size="12.5" font-weight="700" class="mono">78%</text>
+
+    <text x="72.5" y="114" text-anchor="middle" fill="#f0f3f6" font-size="13" font-weight="700">SQL &amp; Storage</text>
+    <rect x="10" y="126" width="125" height="21" rx="4" class="chip"/>
+    <text x="72.5" y="140" text-anchor="middle" fill="#c9d1d9" font-size="10" class="mono">Postgres · DuckDB</text>
+    <rect x="10" y="153" width="125" height="21" rx="4" class="chip"/>
+    <text x="72.5" y="167" text-anchor="middle" fill="#8b949e" font-size="10" class="mono">Parquet · Tuning</text>
+  </g>
+
+  <!-- ==================== CARD 02: DATA MODELING (72% -> offset 40.5) ==================== -->
+  <g transform="translate(183, 56)">
+    <rect width="145" height="186" rx="8" class="card"/>
+    <path d="M 1,8 A 8,8 0 0,1 8,1 L 137,1 A 8,8 0 0,1 144,8 L 144,28 L 1,28 Z" fill="#12151b"/>
+    <line x1="1" y1="28" x2="144" y2="28" stroke="#232830"/>
+    <text x="12" y="19" fill="#8b949e" font-size="10" font-weight="600" class="mono">02</text>
+    <text x="133" y="19" text-anchor="end" fill="#73bf69" font-size="9.5" font-weight="700" class="mono">● SOLID</text>
+
+    <g transform="translate(72.5, 66) rotate(-90)">
+      <circle r="23" fill="none" stroke="#232933" stroke-width="5"/>
+      <circle r="23" fill="none" stroke="#73bf69" stroke-width="5" stroke-linecap="round" stroke-dasharray="144.5" stroke-dashoffset="144.5">
+        <animate attributeName="stroke-dashoffset" from="144.5" to="40.5" dur="1.1s" begin="0.15s" fill="freeze"/>
+      </circle>
+    </g>
+    <text x="72.5" y="70" text-anchor="middle" fill="#f0f3f6" font-size="12.5" font-weight="700" class="mono">72%</text>
+
+    <text x="72.5" y="114" text-anchor="middle" fill="#f0f3f6" font-size="13" font-weight="700">Data Modeling</text>
+    <rect x="10" y="126" width="125" height="21" rx="4" class="chip"/>
+    <text x="72.5" y="140" text-anchor="middle" fill="#c9d1d9" font-size="10" class="mono">Star Schema · dbt</text>
+    <rect x="10" y="153" width="125" height="21" rx="4" class="chip"/>
+    <text x="72.5" y="167" text-anchor="middle" fill="#8b949e" font-size="10" class="mono">14 Marts · Tests</text>
+  </g>
+
+  <!-- ==================== CARD 03: PYTHON & ETL (75% -> offset 36.1) ==================== -->
+  <g transform="translate(346, 56)">
+    <rect width="145" height="186" rx="8" class="card"/>
+    <path d="M 1,8 A 8,8 0 0,1 8,1 L 137,1 A 8,8 0 0,1 144,8 L 144,28 L 1,28 Z" fill="#12151b"/>
+    <line x1="1" y1="28" x2="144" y2="28" stroke="#232830"/>
+    <text x="12" y="19" fill="#8b949e" font-size="10" font-weight="600" class="mono">03</text>
+    <text x="133" y="19" text-anchor="end" fill="#5794f2" font-size="9.5" font-weight="700" class="mono">● SOLID</text>
+
+    <g transform="translate(72.5, 66) rotate(-90)">
+      <circle r="23" fill="none" stroke="#232933" stroke-width="5"/>
+      <circle r="23" fill="none" stroke="#5794f2" stroke-width="5" stroke-linecap="round" stroke-dasharray="144.5" stroke-dashoffset="144.5">
+        <animate attributeName="stroke-dashoffset" from="144.5" to="36.1" dur="1.1s" begin="0.25s" fill="freeze"/>
+      </circle>
+    </g>
+    <text x="72.5" y="70" text-anchor="middle" fill="#f0f3f6" font-size="12.5" font-weight="700" class="mono">75%</text>
+
+    <text x="72.5" y="114" text-anchor="middle" fill="#f0f3f6" font-size="13" font-weight="700">Python &amp; ETL</text>
+    <rect x="10" y="126" width="125" height="21" rx="4" class="chip"/>
+    <text x="72.5" y="140" text-anchor="middle" fill="#c9d1d9" font-size="10" class="mono">Data Contracts</text>
+    <rect x="10" y="153" width="125" height="21" rx="4" class="chip"/>
+    <text x="72.5" y="167" text-anchor="middle" fill="#8b949e" font-size="10" class="mono">FastAPI · Pytest</text>
+  </g>
+
+  <!-- ==================== CARD 04: SPARK & KAFKA (ACTIVE FOCUS — 45% -> offset 79.5) ==================== -->
+  <g transform="translate(509, 56)">
+    <rect width="145" height="186" rx="8" class="card-active"/>
+    <rect width="145" height="186" rx="8" fill="url(#activeGlow)"/>
+    <path d="M 1,8 A 8,8 0 0,1 8,1 L 137,1 A 8,8 0 0,1 144,8 L 144,28 L 1,28 Z" fill="#231912"/>
+    <line x1="1" y1="28" x2="144" y2="28" stroke="#45301f"/>
+    <text x="12" y="19" fill="#ff9830" font-size="10" font-weight="700" class="mono">04</text>
+    <circle cx="77" cy="15.5" r="3" fill="#ff9830" class="live"/>
+    <text x="133" y="19" text-anchor="end" fill="#ff9830" font-size="9.5" font-weight="700" class="mono">NOW HERE</text>
+
+    <g transform="translate(72.5, 66) rotate(-90)">
+      <circle r="23" fill="none" stroke="#2d241e" stroke-width="5"/>
+      <circle r="23" fill="none" stroke="#ff9830" stroke-width="5" stroke-linecap="round" stroke-dasharray="144.5" stroke-dashoffset="144.5">
+        <animate attributeName="stroke-dashoffset" from="144.5" to="79.5" dur="1.1s" begin="0.35s" fill="freeze"/>
+      </circle>
+    </g>
+    <text x="72.5" y="70" text-anchor="middle" fill="#ff9830" font-size="12.5" font-weight="700" class="mono">45%</text>
+
+    <text x="72.5" y="114" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700">Spark &amp; Kafka</text>
+    <rect x="10" y="126" width="125" height="21" rx="4" fill="#14110f" stroke="#3c2b1e"/>
+    <text x="72.5" y="140" text-anchor="middle" fill="#ffd8a8" font-size="10" class="mono">PySpark · RFM</text>
+    <rect x="10" y="153" width="125" height="21" rx="4" fill="#14110f" stroke="#3c2b1e"/>
+    <text x="72.5" y="167" text-anchor="middle" fill="#c9a985" font-size="10" class="mono">Event Streaming</text>
+  </g>
+
+  <!-- ==================== CARD 05: AIRFLOW OPS (35% -> offset 93.9) ==================== -->
+  <g transform="translate(672, 56)">
+    <rect width="145" height="186" rx="8" class="card"/>
+    <path d="M 1,8 A 8,8 0 0,1 8,1 L 137,1 A 8,8 0 0,1 144,8 L 144,28 L 1,28 Z" fill="#12151b"/>
+    <line x1="1" y1="28" x2="144" y2="28" stroke="#232830"/>
+    <text x="12" y="19" fill="#8b949e" font-size="10" font-weight="600" class="mono">05</text>
+    <text x="133" y="19" text-anchor="end" fill="#f0883e" font-size="9.5" font-weight="600" class="mono">◉ BUILDING</text>
+
+    <g transform="translate(72.5, 66) rotate(-90)">
+      <circle r="23" fill="none" stroke="#232933" stroke-width="5"/>
+      <circle r="23" fill="none" stroke="#f0883e" stroke-width="5" stroke-linecap="round" stroke-dasharray="144.5" stroke-dashoffset="144.5">
+        <animate attributeName="stroke-dashoffset" from="144.5" to="93.9" dur="1.1s" begin="0.45s" fill="freeze"/>
+      </circle>
+    </g>
+    <text x="72.5" y="70" text-anchor="middle" fill="#d8d9da" font-size="12.5" font-weight="700" class="mono">35%</text>
+
+    <text x="72.5" y="114" text-anchor="middle" fill="#d8d9da" font-size="13" font-weight="700">Airflow Ops</text>
+    <rect x="10" y="126" width="125" height="21" rx="4" class="chip"/>
+    <text x="72.5" y="140" text-anchor="middle" fill="#9ea7b3" font-size="10" class="mono">Scheduled DAGs</text>
+    <rect x="10" y="153" width="125" height="21" rx="4" class="chip"/>
+    <text x="72.5" y="167" text-anchor="middle" fill="#6e7681" font-size="10" class="mono">Docker · Retries</text>
+  </g>
+
+  <!-- ==================== CARD 06: CLOUD LAKEHOUSE (25% -> offset 108.4) ==================== -->
+  <g transform="translate(835, 56)">
+    <rect width="145" height="186" rx="8" class="card"/>
+    <path d="M 1,8 A 8,8 0 0,1 8,1 L 137,1 A 8,8 0 0,1 144,8 L 144,28 L 1,28 Z" fill="#12151b"/>
+    <line x1="1" y1="28" x2="144" y2="28" stroke="#232830"/>
+    <text x="12" y="19" fill="#8b949e" font-size="10" font-weight="600" class="mono">06</text>
+    <text x="133" y="19" text-anchor="end" fill="#8b949e" font-size="9.5" font-weight="600" class="mono">○ QUEUED</text>
+
+    <g transform="translate(72.5, 66) rotate(-90)">
+      <circle r="23" fill="none" stroke="#232933" stroke-width="5"/>
+      <circle r="23" fill="none" stroke="#5794f2" stroke-opacity="0.65" stroke-width="5" stroke-linecap="round" stroke-dasharray="144.5" stroke-dashoffset="144.5">
+        <animate attributeName="stroke-dashoffset" from="144.5" to="108.4" dur="1.1s" begin="0.55s" fill="freeze"/>
+      </circle>
+    </g>
+    <text x="72.5" y="70" text-anchor="middle" fill="#9ea7b3" font-size="12.5" font-weight="700" class="mono">25%</text>
+
+    <text x="72.5" y="114" text-anchor="middle" fill="#d8d9da" font-size="13" font-weight="700">Cloud &amp; IaC</text>
+    <rect x="10" y="126" width="125" height="21" rx="4" class="chip"/>
+    <text x="72.5" y="140" text-anchor="middle" fill="#9ea7b3" font-size="10" class="mono">AWS · GCP · MinIO</text>
+    <rect x="10" y="153" width="125" height="21" rx="4" class="chip"/>
+    <text x="72.5" y="167" text-anchor="middle" fill="#6e7681" font-size="10" class="mono">Terraform · CI/CD</text>
+  </g>
+
+  <!-- ==================== BOTTOM 32-WEEK CONTINUOUS PROGRESS RAIL ==================== -->
+  <rect x="20" y="256" width="960" height="6" rx="3" fill="#1c2129"/>
+  <rect x="20" y="256" width="0" height="6" rx="3" fill="url(#railFill)">
+    <animate attributeName="width" from="0" to="582" dur="1.3s" begin="0.1s" fill="freeze"/>
   </rect>
+  <circle cx="582" cy="259" r="5" fill="#ff9830" stroke="#0f1116" stroke-width="2"/>
 
-  <!-- ==================== 6 ALTERNATING METRO STATIONS ==================== -->
-  <!-- Station 1 (x=96, TOP) -->
-  <line x1="96" y1="124" x2="96" y2="100" stroke="#73bf69" stroke-width="1.5"/>
-  <circle cx="96" cy="134" r="8" fill="#171a20" stroke="#73bf69" stroke-width="3.5"/>
-  <circle cx="96" cy="134" r="3" fill="#73bf69"/>
-  <text x="96" y="76" text-anchor="middle" class="st">01 · SQL</text>
-  <text x="96" y="93" text-anchor="middle" class="sub mono">Postgres · DuckDB</text>
-
-  <!-- Station 2 (x=252, BOTTOM) -->
-  <line x1="252" y1="144" x2="252" y2="168" stroke="#73bf69" stroke-width="1.5"/>
-  <circle cx="252" cy="134" r="8" fill="#171a20" stroke="#73bf69" stroke-width="3.5"/>
-  <circle cx="252" cy="134" r="3" fill="#73bf69"/>
-  <text x="252" y="188" text-anchor="middle" class="st">02 · Modeling</text>
-  <text x="252" y="205" text-anchor="middle" class="sub mono">Star Schema · dbt</text>
-
-  <!-- Station 3 (x=408, TOP) -->
-  <line x1="408" y1="124" x2="408" y2="100" stroke="#5794f2" stroke-width="1.5"/>
-  <circle cx="408" cy="134" r="8" fill="#171a20" stroke="#5794f2" stroke-width="3.5"/>
-  <circle cx="408" cy="134" r="3" fill="#5794f2"/>
-  <text x="408" y="76" text-anchor="middle" class="st">03 · Python</text>
-  <text x="408" y="93" text-anchor="middle" class="sub mono">Contracts · Tests</text>
-
-  <!-- Station 4 (x=564, BOTTOM — CURRENT STATION WITH SONAR RING) -->
-  <circle cx="564" cy="134" r="9" fill="none" stroke="#ff9830" stroke-width="2" class="sonar"/>
-  <line x1="564" y1="145" x2="564" y2="168" stroke="#ff9830" stroke-width="1.8"/>
-  <circle cx="564" cy="134" r="9.5" fill="#171a20" stroke="#ff9830" stroke-width="3.5"/>
-  <circle cx="564" cy="134" r="4" fill="#ff9830"/>
-  <!-- "NOW" Callout Pill above Station 4 -->
-  <rect x="526" y="96" width="76" height="20" rx="10" fill="#2a1c11" stroke="#ff9830" stroke-width="1"/>
-  <text x="564" y="110" text-anchor="middle" fill="#ff9830" font-size="9.5" font-weight="700" class="mono">◉ NOW HERE</text>
-  <text x="564" y="188" text-anchor="middle" fill="#ff9830" font-size="13" font-weight="700">04 · Spark &amp; Kafka</text>
-  <text x="564" y="205" text-anchor="middle" class="sub mono">Batch &amp; Streaming</text>
-
-  <!-- Station 5 (x=732, TOP — UPCOMING) -->
-  <line x1="732" y1="124" x2="732" y2="100" stroke="#363e4a" stroke-width="1.5"/>
-  <circle cx="732" cy="134" r="8" fill="#171a20" stroke="#444d5a" stroke-width="2.5"/>
-  <text x="732" y="76" text-anchor="middle" class="st-dim">05 · Airflow Ops</text>
-  <text x="732" y="93" text-anchor="middle" class="sub mono">Production DAGs</text>
-
-  <!-- Station 6 (x=900, BOTTOM — TERMINAL) -->
-  <line x1="900" y1="144" x2="900" y2="168" stroke="#363e4a" stroke-width="1.5"/>
-  <circle cx="900" cy="134" r="8" fill="#171a20" stroke="#444d5a" stroke-width="2.5"/>
-  <text x="900" y="188" text-anchor="middle" class="st-dim">06 · Cloud Lakehouse</text>
-  <text x="900" y="205" text-anchor="middle" class="sub mono">AWS · GCP · Terraform</text>
+  <text x="20" y="276" fill="#6e7681" font-size="9.5" class="mono">WEEK 01</text>
+  <text x="346" y="276" fill="#8b949e" font-size="9.5" class="mono">WEEK 12 · LAKEHOUSE CORE</text>
+  <text x="582" y="276" text-anchor="middle" fill="#ff9830" font-size="9.5" font-weight="700" class="mono">▲ CURRENT SPRINT</text>
+  <text x="980" y="276" text-anchor="end" fill="#6e7681" font-size="9.5" class="mono">WEEK 32 · CAPSTONE</text>
 </svg>
